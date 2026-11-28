@@ -1,0 +1,2741 @@
+{
+ "meta": {
+  "version_scores": "exemple",
+  "genere_le": "2026-11-28T13:30"
+ },
+ "chiffres_cles": [
+  {
+   "libelle": "de l'écart Communes – Assemblée vient de ce dont on parle",
+   "valeur": 41,
+   "unite": "%"
+  },
+  {
+   "libelle": "taux de transfert moyen des marqueurs entre langues",
+   "valeur": 0.63,
+   "unite": ""
+  },
+  {
+   "libelle": "demi-vie de la hausse liée au COVID au Sénat",
+   "valeur": 4.2,
+   "unite": "semaines"
+  }
+ ],
+ "parlements": [
+  {
+   "id": "assemblee",
+   "nom": "Assemblée nationale",
+   "pays": "France",
+   "langue": "fr",
+   "periode": "1989–2026",
+   "etiquete": false
+  },
+  {
+   "id": "senat",
+   "nom": "Sénat",
+   "pays": "France",
+   "langue": "fr",
+   "periode": "1989–2026",
+   "etiquete": false
+  },
+  {
+   "id": "uk_commons",
+   "nom": "Chambre des communes",
+   "pays": "Royaume-Uni",
+   "langue": "en",
+   "periode": "1989–2019",
+   "etiquete": false
+  },
+  {
+   "id": "us_congress",
+   "nom": "Congrès",
+   "pays": "États-Unis",
+   "langue": "en",
+   "periode": "1989–2026",
+   "etiquete": false
+  },
+  {
+   "id": "italia",
+   "nom": "Chambre des députés",
+   "pays": "Italie",
+   "langue": "it",
+   "periode": "à préciser",
+   "etiquete": false
+  }
+ ],
+ "audit": [
+  {
+   "famille": "nrc_",
+   "source": "assemblee",
+   "part_zeros": 0.212,
+   "langue_de_calcul": "traduction",
+   "moyenne": 0.388,
+   "ecart_type": 0.284
+  },
+  {
+   "famille": "nrc_",
+   "source": "senat",
+   "part_zeros": 0.118,
+   "langue_de_calcul": "traduction",
+   "moyenne": 0.49,
+   "ecart_type": 0.202
+  },
+  {
+   "famille": "nrc_",
+   "source": "uk_commons",
+   "part_zeros": 0.203,
+   "langue_de_calcul": "origine",
+   "moyenne": 0.408,
+   "ecart_type": 0.281
+  },
+  {
+   "famille": "nrc_",
+   "source": "us_congress",
+   "part_zeros": 0.108,
+   "langue_de_calcul": "origine",
+   "moyenne": 0.208,
+   "ecart_type": 0.166
+  },
+  {
+   "famille": "nrc_",
+   "source": "italia",
+   "part_zeros": 0.294,
+   "langue_de_calcul": "traduction",
+   "moyenne": 0.539,
+   "ecart_type": 0.222
+  },
+  {
+   "famille": "glove_mean_",
+   "source": "assemblee",
+   "part_zeros": 0.261,
+   "langue_de_calcul": "traduction",
+   "moyenne": 0.441,
+   "ecart_type": 0.281
+  },
+  {
+   "famille": "glove_mean_",
+   "source": "senat",
+   "part_zeros": 0.129,
+   "langue_de_calcul": "traduction",
+   "moyenne": 0.574,
+   "ecart_type": 0.139
+  },
+  {
+   "famille": "glove_mean_",
+   "source": "uk_commons",
+   "part_zeros": 0.226,
+   "langue_de_calcul": "origine",
+   "moyenne": 0.318,
+   "ecart_type": 0.056
+  },
+  {
+   "famille": "glove_mean_",
+   "source": "us_congress",
+   "part_zeros": 0.215,
+   "langue_de_calcul": "origine",
+   "moyenne": 0.245,
+   "ecart_type": 0.29
+  },
+  {
+   "famille": "glove_mean_",
+   "source": "italia",
+   "part_zeros": 0.244,
+   "langue_de_calcul": "traduction",
+   "moyenne": 0.161,
+   "ecart_type": 0.242
+  },
+  {
+   "famille": "en_",
+   "source": "assemblee",
+   "part_zeros": 0.109,
+   "langue_de_calcul": "traduction",
+   "moyenne": 0.551,
+   "ecart_type": 0.186
+  },
+  {
+   "famille": "en_",
+   "source": "senat",
+   "part_zeros": 0.116,
+   "langue_de_calcul": "traduction",
+   "moyenne": 0.38,
+   "ecart_type": 0.23
+  },
+  {
+   "famille": "en_",
+   "source": "uk_commons",
+   "part_zeros": 0.052,
+   "langue_de_calcul": "origine",
+   "moyenne": 0.409,
+   "ecart_type": 0.08
+  },
+  {
+   "famille": "en_",
+   "source": "us_congress",
+   "part_zeros": 0.055,
+   "langue_de_calcul": "origine",
+   "moyenne": 0.277,
+   "ecart_type": 0.212
+  },
+  {
+   "famille": "en_",
+   "source": "italia",
+   "part_zeros": 0.204,
+   "langue_de_calcul": "traduction",
+   "moyenne": 0.114,
+   "ecart_type": 0.195
+  },
+  {
+   "famille": "native_",
+   "source": "assemblee",
+   "part_zeros": 0.12,
+   "langue_de_calcul": "origine",
+   "moyenne": 0.292,
+   "ecart_type": 0.11
+  },
+  {
+   "famille": "native_",
+   "source": "senat",
+   "part_zeros": 0.138,
+   "langue_de_calcul": "origine",
+   "moyenne": 0.21,
+   "ecart_type": 0.081
+  },
+  {
+   "famille": "native_",
+   "source": "uk_commons",
+   "part_zeros": 0.172,
+   "langue_de_calcul": "origine",
+   "moyenne": 0.431,
+   "ecart_type": 0.284
+  },
+  {
+   "famille": "native_",
+   "source": "us_congress",
+   "part_zeros": 0.211,
+   "langue_de_calcul": "origine",
+   "moyenne": 0.298,
+   "ecart_type": 0.114
+  },
+  {
+   "famille": "native_",
+   "source": "italia",
+   "part_zeros": 0.913,
+   "langue_de_calcul": "origine",
+   "moyenne": 0.112,
+   "ecart_type": 0.119
+  },
+  {
+   "famille": "ctx_",
+   "source": "assemblee",
+   "part_zeros": 0.154,
+   "langue_de_calcul": "traduction",
+   "moyenne": null,
+   "ecart_type": null
+  },
+  {
+   "famille": "ctx_",
+   "source": "senat",
+   "part_zeros": 0.094,
+   "langue_de_calcul": "traduction",
+   "moyenne": null,
+   "ecart_type": null
+  },
+  {
+   "famille": "ctx_",
+   "source": "uk_commons",
+   "part_zeros": 0.108,
+   "langue_de_calcul": "origine",
+   "moyenne": null,
+   "ecart_type": null
+  },
+  {
+   "famille": "ctx_",
+   "source": "us_congress",
+   "part_zeros": 0.284,
+   "langue_de_calcul": "origine",
+   "moyenne": null,
+   "ecart_type": null
+  },
+  {
+   "famille": "ctx_",
+   "source": "italia",
+   "part_zeros": 0.186,
+   "langue_de_calcul": "traduction",
+   "moyenne": null,
+   "ecart_type": null
+  }
+ ],
+ "transfert": [
+  {
+   "train": "assemblee",
+   "test": "senat",
+   "cible": "valence",
+   "variante": "traduction",
+   "taux": 0.868,
+   "score": 0.443
+  },
+  {
+   "train": "assemblee",
+   "test": "senat",
+   "cible": "valence",
+   "variante": "origine",
+   "taux": 0.83,
+   "score": 0.492
+  },
+  {
+   "train": "assemblee",
+   "test": "senat",
+   "cible": "valence",
+   "variante": "marqueurs",
+   "taux": 0.637,
+   "score": 0.289
+  },
+  {
+   "train": "assemblee",
+   "test": "senat",
+   "cible": "valence",
+   "variante": "tout",
+   "taux": 0.827,
+   "score": 0.455
+  },
+  {
+   "train": "assemblee",
+   "test": "senat",
+   "cible": "arousal",
+   "variante": "traduction",
+   "taux": 0.763,
+   "score": 0.406
+  },
+  {
+   "train": "assemblee",
+   "test": "senat",
+   "cible": "arousal",
+   "variante": "origine",
+   "taux": 0.702,
+   "score": 0.418
+  },
+  {
+   "train": "assemblee",
+   "test": "senat",
+   "cible": "arousal",
+   "variante": "marqueurs",
+   "taux": 0.63,
+   "score": 0.374
+  },
+  {
+   "train": "assemblee",
+   "test": "senat",
+   "cible": "arousal",
+   "variante": "tout",
+   "taux": 0.836,
+   "score": 0.478
+  },
+  {
+   "train": "assemblee",
+   "test": "uk_commons",
+   "cible": "valence",
+   "variante": "traduction",
+   "taux": 0.485,
+   "score": 0.282
+  },
+  {
+   "train": "assemblee",
+   "test": "uk_commons",
+   "cible": "valence",
+   "variante": "origine",
+   "taux": 0.23,
+   "score": 0.137
+  },
+  {
+   "train": "assemblee",
+   "test": "uk_commons",
+   "cible": "valence",
+   "variante": "marqueurs",
+   "taux": 0.712,
+   "score": 0.318
+  },
+  {
+   "train": "assemblee",
+   "test": "uk_commons",
+   "cible": "valence",
+   "variante": "tout",
+   "taux": 0.566,
+   "score": 0.265
+  },
+  {
+   "train": "assemblee",
+   "test": "uk_commons",
+   "cible": "arousal",
+   "variante": "traduction",
+   "taux": 0.34,
+   "score": 0.161
+  },
+  {
+   "train": "assemblee",
+   "test": "uk_commons",
+   "cible": "arousal",
+   "variante": "origine",
+   "taux": 0.277,
+   "score": 0.141
+  },
+  {
+   "train": "assemblee",
+   "test": "uk_commons",
+   "cible": "arousal",
+   "variante": "marqueurs",
+   "taux": 0.631,
+   "score": 0.352
+  },
+  {
+   "train": "assemblee",
+   "test": "uk_commons",
+   "cible": "arousal",
+   "variante": "tout",
+   "taux": 0.516,
+   "score": 0.226
+  },
+  {
+   "train": "assemblee",
+   "test": "us_congress",
+   "cible": "valence",
+   "variante": "traduction",
+   "taux": 0.426,
+   "score": 0.183
+  },
+  {
+   "train": "assemblee",
+   "test": "us_congress",
+   "cible": "valence",
+   "variante": "origine",
+   "taux": 0.329,
+   "score": 0.194
+  },
+  {
+   "train": "assemblee",
+   "test": "us_congress",
+   "cible": "valence",
+   "variante": "marqueurs",
+   "taux": 0.688,
+   "score": 0.39
+  },
+  {
+   "train": "assemblee",
+   "test": "us_congress",
+   "cible": "valence",
+   "variante": "tout",
+   "taux": 0.54,
+   "score": 0.302
+  },
+  {
+   "train": "assemblee",
+   "test": "us_congress",
+   "cible": "arousal",
+   "variante": "traduction",
+   "taux": 0.428,
+   "score": 0.178
+  },
+  {
+   "train": "assemblee",
+   "test": "us_congress",
+   "cible": "arousal",
+   "variante": "origine",
+   "taux": 0.225,
+   "score": 0.123
+  },
+  {
+   "train": "assemblee",
+   "test": "us_congress",
+   "cible": "arousal",
+   "variante": "marqueurs",
+   "taux": 0.573,
+   "score": 0.314
+  },
+  {
+   "train": "assemblee",
+   "test": "us_congress",
+   "cible": "arousal",
+   "variante": "tout",
+   "taux": 0.6,
+   "score": 0.242
+  },
+  {
+   "train": "senat",
+   "test": "assemblee",
+   "cible": "valence",
+   "variante": "traduction",
+   "taux": 0.743,
+   "score": 0.424
+  },
+  {
+   "train": "senat",
+   "test": "assemblee",
+   "cible": "valence",
+   "variante": "origine",
+   "taux": 0.816,
+   "score": 0.42
+  },
+  {
+   "train": "senat",
+   "test": "assemblee",
+   "cible": "valence",
+   "variante": "marqueurs",
+   "taux": 0.712,
+   "score": 0.339
+  },
+  {
+   "train": "senat",
+   "test": "assemblee",
+   "cible": "valence",
+   "variante": "tout",
+   "taux": 0.893,
+   "score": 0.449
+  },
+  {
+   "train": "senat",
+   "test": "assemblee",
+   "cible": "arousal",
+   "variante": "traduction",
+   "taux": 0.829,
+   "score": 0.358
+  },
+  {
+   "train": "senat",
+   "test": "assemblee",
+   "cible": "arousal",
+   "variante": "origine",
+   "taux": 0.802,
+   "score": 0.334
+  },
+  {
+   "train": "senat",
+   "test": "assemblee",
+   "cible": "arousal",
+   "variante": "marqueurs",
+   "taux": 0.675,
+   "score": 0.315
+  },
+  {
+   "train": "senat",
+   "test": "assemblee",
+   "cible": "arousal",
+   "variante": "tout",
+   "taux": 0.752,
+   "score": 0.307
+  },
+  {
+   "train": "senat",
+   "test": "uk_commons",
+   "cible": "valence",
+   "variante": "traduction",
+   "taux": 0.419,
+   "score": 0.233
+  },
+  {
+   "train": "senat",
+   "test": "uk_commons",
+   "cible": "valence",
+   "variante": "origine",
+   "taux": 0.182,
+   "score": 0.084
+  },
+  {
+   "train": "senat",
+   "test": "uk_commons",
+   "cible": "valence",
+   "variante": "marqueurs",
+   "taux": 0.642,
+   "score": 0.303
+  },
+  {
+   "train": "senat",
+   "test": "uk_commons",
+   "cible": "valence",
+   "variante": "tout",
+   "taux": 0.595,
+   "score": 0.26
+  },
+  {
+   "train": "senat",
+   "test": "uk_commons",
+   "cible": "arousal",
+   "variante": "traduction",
+   "taux": 0.449,
+   "score": 0.181
+  },
+  {
+   "train": "senat",
+   "test": "uk_commons",
+   "cible": "arousal",
+   "variante": "origine",
+   "taux": 0.271,
+   "score": 0.135
+  },
+  {
+   "train": "senat",
+   "test": "uk_commons",
+   "cible": "arousal",
+   "variante": "marqueurs",
+   "taux": 0.622,
+   "score": 0.35
+  },
+  {
+   "train": "senat",
+   "test": "uk_commons",
+   "cible": "arousal",
+   "variante": "tout",
+   "taux": 0.58,
+   "score": 0.346
+  },
+  {
+   "train": "senat",
+   "test": "us_congress",
+   "cible": "valence",
+   "variante": "traduction",
+   "taux": 0.499,
+   "score": 0.217
+  },
+  {
+   "train": "senat",
+   "test": "us_congress",
+   "cible": "valence",
+   "variante": "origine",
+   "taux": 0.253,
+   "score": 0.11
+  },
+  {
+   "train": "senat",
+   "test": "us_congress",
+   "cible": "valence",
+   "variante": "marqueurs",
+   "taux": 0.642,
+   "score": 0.278
+  },
+  {
+   "train": "senat",
+   "test": "us_congress",
+   "cible": "valence",
+   "variante": "tout",
+   "taux": 0.577,
+   "score": 0.29
+  },
+  {
+   "train": "senat",
+   "test": "us_congress",
+   "cible": "arousal",
+   "variante": "traduction",
+   "taux": 0.476,
+   "score": 0.252
+  },
+  {
+   "train": "senat",
+   "test": "us_congress",
+   "cible": "arousal",
+   "variante": "origine",
+   "taux": 0.15,
+   "score": 0.071
+  },
+  {
+   "train": "senat",
+   "test": "us_congress",
+   "cible": "arousal",
+   "variante": "marqueurs",
+   "taux": 0.613,
+   "score": 0.272
+  },
+  {
+   "train": "senat",
+   "test": "us_congress",
+   "cible": "arousal",
+   "variante": "tout",
+   "taux": 0.431,
+   "score": 0.225
+  },
+  {
+   "train": "uk_commons",
+   "test": "assemblee",
+   "cible": "valence",
+   "variante": "traduction",
+   "taux": 0.325,
+   "score": 0.194
+  },
+  {
+   "train": "uk_commons",
+   "test": "assemblee",
+   "cible": "valence",
+   "variante": "origine",
+   "taux": 0.247,
+   "score": 0.142
+  },
+  {
+   "train": "uk_commons",
+   "test": "assemblee",
+   "cible": "valence",
+   "variante": "marqueurs",
+   "taux": 0.674,
+   "score": 0.321
+  },
+  {
+   "train": "uk_commons",
+   "test": "assemblee",
+   "cible": "valence",
+   "variante": "tout",
+   "taux": 0.523,
+   "score": 0.277
+  },
+  {
+   "train": "uk_commons",
+   "test": "assemblee",
+   "cible": "arousal",
+   "variante": "traduction",
+   "taux": 0.37,
+   "score": 0.215
+  },
+  {
+   "train": "uk_commons",
+   "test": "assemblee",
+   "cible": "arousal",
+   "variante": "origine",
+   "taux": 0.174,
+   "score": 0.088
+  },
+  {
+   "train": "uk_commons",
+   "test": "assemblee",
+   "cible": "arousal",
+   "variante": "marqueurs",
+   "taux": 0.691,
+   "score": 0.371
+  },
+  {
+   "train": "uk_commons",
+   "test": "assemblee",
+   "cible": "arousal",
+   "variante": "tout",
+   "taux": 0.491,
+   "score": 0.254
+  },
+  {
+   "train": "uk_commons",
+   "test": "senat",
+   "cible": "valence",
+   "variante": "traduction",
+   "taux": 0.317,
+   "score": 0.176
+  },
+  {
+   "train": "uk_commons",
+   "test": "senat",
+   "cible": "valence",
+   "variante": "origine",
+   "taux": 0.168,
+   "score": 0.084
+  },
+  {
+   "train": "uk_commons",
+   "test": "senat",
+   "cible": "valence",
+   "variante": "marqueurs",
+   "taux": 0.603,
+   "score": 0.332
+  },
+  {
+   "train": "uk_commons",
+   "test": "senat",
+   "cible": "valence",
+   "variante": "tout",
+   "taux": 0.445,
+   "score": 0.207
+  },
+  {
+   "train": "uk_commons",
+   "test": "senat",
+   "cible": "arousal",
+   "variante": "traduction",
+   "taux": 0.401,
+   "score": 0.187
+  },
+  {
+   "train": "uk_commons",
+   "test": "senat",
+   "cible": "arousal",
+   "variante": "origine",
+   "taux": 0.331,
+   "score": 0.181
+  },
+  {
+   "train": "uk_commons",
+   "test": "senat",
+   "cible": "arousal",
+   "variante": "marqueurs",
+   "taux": 0.696,
+   "score": 0.334
+  },
+  {
+   "train": "uk_commons",
+   "test": "senat",
+   "cible": "arousal",
+   "variante": "tout",
+   "taux": 0.435,
+   "score": 0.244
+  },
+  {
+   "train": "uk_commons",
+   "test": "us_congress",
+   "cible": "valence",
+   "variante": "traduction",
+   "taux": 0.744,
+   "score": 0.4
+  },
+  {
+   "train": "uk_commons",
+   "test": "us_congress",
+   "cible": "valence",
+   "variante": "origine",
+   "taux": 0.77,
+   "score": 0.429
+  },
+  {
+   "train": "uk_commons",
+   "test": "us_congress",
+   "cible": "valence",
+   "variante": "marqueurs",
+   "taux": 0.62,
+   "score": 0.347
+  },
+  {
+   "train": "uk_commons",
+   "test": "us_congress",
+   "cible": "valence",
+   "variante": "tout",
+   "taux": 0.776,
+   "score": 0.334
+  },
+  {
+   "train": "uk_commons",
+   "test": "us_congress",
+   "cible": "arousal",
+   "variante": "traduction",
+   "taux": 0.849,
+   "score": 0.451
+  },
+  {
+   "train": "uk_commons",
+   "test": "us_congress",
+   "cible": "arousal",
+   "variante": "origine",
+   "taux": 0.726,
+   "score": 0.329
+  },
+  {
+   "train": "uk_commons",
+   "test": "us_congress",
+   "cible": "arousal",
+   "variante": "marqueurs",
+   "taux": 0.692,
+   "score": 0.321
+  },
+  {
+   "train": "uk_commons",
+   "test": "us_congress",
+   "cible": "arousal",
+   "variante": "tout",
+   "taux": 0.868,
+   "score": 0.424
+  },
+  {
+   "train": "us_congress",
+   "test": "assemblee",
+   "cible": "valence",
+   "variante": "traduction",
+   "taux": 0.329,
+   "score": 0.173
+  },
+  {
+   "train": "us_congress",
+   "test": "assemblee",
+   "cible": "valence",
+   "variante": "origine",
+   "taux": 0.197,
+   "score": 0.117
+  },
+  {
+   "train": "us_congress",
+   "test": "assemblee",
+   "cible": "valence",
+   "variante": "marqueurs",
+   "taux": 0.645,
+   "score": 0.274
+  },
+  {
+   "train": "us_congress",
+   "test": "assemblee",
+   "cible": "valence",
+   "variante": "tout",
+   "taux": 0.459,
+   "score": 0.225
+  },
+  {
+   "train": "us_congress",
+   "test": "assemblee",
+   "cible": "arousal",
+   "variante": "traduction",
+   "taux": 0.38,
+   "score": 0.154
+  },
+  {
+   "train": "us_congress",
+   "test": "assemblee",
+   "cible": "arousal",
+   "variante": "origine",
+   "taux": 0.293,
+   "score": 0.157
+  },
+  {
+   "train": "us_congress",
+   "test": "assemblee",
+   "cible": "arousal",
+   "variante": "marqueurs",
+   "taux": 0.607,
+   "score": 0.325
+  },
+  {
+   "train": "us_congress",
+   "test": "assemblee",
+   "cible": "arousal",
+   "variante": "tout",
+   "taux": 0.585,
+   "score": 0.34
+  },
+  {
+   "train": "us_congress",
+   "test": "senat",
+   "cible": "valence",
+   "variante": "traduction",
+   "taux": 0.469,
+   "score": 0.277
+  },
+  {
+   "train": "us_congress",
+   "test": "senat",
+   "cible": "valence",
+   "variante": "origine",
+   "taux": 0.284,
+   "score": 0.144
+  },
+  {
+   "train": "us_congress",
+   "test": "senat",
+   "cible": "valence",
+   "variante": "marqueurs",
+   "taux": 0.586,
+   "score": 0.276
+  },
+  {
+   "train": "us_congress",
+   "test": "senat",
+   "cible": "valence",
+   "variante": "tout",
+   "taux": 0.466,
+   "score": 0.272
+  },
+  {
+   "train": "us_congress",
+   "test": "senat",
+   "cible": "arousal",
+   "variante": "traduction",
+   "taux": 0.445,
+   "score": 0.179
+  },
+  {
+   "train": "us_congress",
+   "test": "senat",
+   "cible": "arousal",
+   "variante": "origine",
+   "taux": 0.262,
+   "score": 0.118
+  },
+  {
+   "train": "us_congress",
+   "test": "senat",
+   "cible": "arousal",
+   "variante": "marqueurs",
+   "taux": 0.607,
+   "score": 0.321
+  },
+  {
+   "train": "us_congress",
+   "test": "senat",
+   "cible": "arousal",
+   "variante": "tout",
+   "taux": 0.483,
+   "score": 0.268
+  },
+  {
+   "train": "us_congress",
+   "test": "uk_commons",
+   "cible": "valence",
+   "variante": "traduction",
+   "taux": 0.795,
+   "score": 0.459
+  },
+  {
+   "train": "us_congress",
+   "test": "uk_commons",
+   "cible": "valence",
+   "variante": "origine",
+   "taux": 0.768,
+   "score": 0.313
+  },
+  {
+   "train": "us_congress",
+   "test": "uk_commons",
+   "cible": "valence",
+   "variante": "marqueurs",
+   "taux": 0.587,
+   "score": 0.249
+  },
+  {
+   "train": "us_congress",
+   "test": "uk_commons",
+   "cible": "valence",
+   "variante": "tout",
+   "taux": 0.87,
+   "score": 0.395
+  },
+  {
+   "train": "us_congress",
+   "test": "uk_commons",
+   "cible": "arousal",
+   "variante": "traduction",
+   "taux": 0.704,
+   "score": 0.311
+  },
+  {
+   "train": "us_congress",
+   "test": "uk_commons",
+   "cible": "arousal",
+   "variante": "origine",
+   "taux": 0.791,
+   "score": 0.36
+  },
+  {
+   "train": "us_congress",
+   "test": "uk_commons",
+   "cible": "arousal",
+   "variante": "marqueurs",
+   "taux": 0.657,
+   "score": 0.273
+  },
+  {
+   "train": "us_congress",
+   "test": "uk_commons",
+   "cible": "arousal",
+   "variante": "tout",
+   "taux": 0.838,
+   "score": 0.426
+  }
+ ],
+ "decomposition": [
+  {
+   "a": "assemblee",
+   "b": "senat",
+   "cible": "valence",
+   "ecart": -0.117,
+   "composition": -0.034,
+   "style": -0.083,
+   "detail": {
+    "themes": -0.019,
+    "longueur": -0.005,
+    "structure": -0.01
+   },
+   "ic": [
+    -0.047,
+    -0.021
+   ]
+  },
+  {
+   "a": "assemblee",
+   "b": "senat",
+   "cible": "arousal",
+   "ecart": -0.009,
+   "composition": -0.004,
+   "style": -0.004,
+   "detail": {
+    "themes": -0.002,
+    "longueur": -0.001,
+    "structure": -0.001
+   },
+   "ic": [
+    -0.009,
+    -0.0
+   ]
+  },
+  {
+   "a": "uk_commons",
+   "b": "us_congress",
+   "cible": "valence",
+   "ecart": 0.016,
+   "composition": 0.009,
+   "style": 0.008,
+   "detail": {
+    "themes": 0.006,
+    "longueur": 0.002,
+    "structure": 0.001
+   },
+   "ic": [
+    0.003,
+    0.014
+   ]
+  },
+  {
+   "a": "uk_commons",
+   "b": "us_congress",
+   "cible": "arousal",
+   "ecart": -0.094,
+   "composition": -0.034,
+   "style": -0.06,
+   "detail": {
+    "themes": -0.02,
+    "longueur": -0.005,
+    "structure": -0.009
+   },
+   "ic": [
+    -0.047,
+    -0.021
+   ]
+  },
+  {
+   "a": "uk_commons",
+   "b": "assemblee",
+   "cible": "valence",
+   "ecart": 0.056,
+   "composition": 0.036,
+   "style": 0.02,
+   "detail": {
+    "themes": 0.025,
+    "longueur": 0.01,
+    "structure": 0.001
+   },
+   "ic": [
+    0.022,
+    0.05
+   ]
+  },
+  {
+   "a": "uk_commons",
+   "b": "assemblee",
+   "cible": "arousal",
+   "ecart": 0.038,
+   "composition": 0.015,
+   "style": 0.023,
+   "detail": {
+    "themes": 0.008,
+    "longueur": 0.003,
+    "structure": 0.003
+   },
+   "ic": [
+    0.007,
+    0.022
+   ]
+  },
+  {
+   "a": "us_congress",
+   "b": "assemblee",
+   "cible": "valence",
+   "ecart": -0.059,
+   "composition": -0.035,
+   "style": -0.023,
+   "detail": {
+    "themes": -0.024,
+    "longueur": -0.004,
+    "structure": -0.008
+   },
+   "ic": [
+    -0.049,
+    -0.022
+   ]
+  },
+  {
+   "a": "us_congress",
+   "b": "assemblee",
+   "cible": "arousal",
+   "ecart": -0.002,
+   "composition": -0.001,
+   "style": -0.002,
+   "detail": {
+    "themes": -0.0,
+    "longueur": -0.0,
+    "structure": -0.0
+   },
+   "ic": [
+    -0.004,
+    0.003
+   ]
+  },
+  {
+   "a": "uk_commons",
+   "b": "senat",
+   "cible": "valence",
+   "ecart": 0.061,
+   "composition": 0.02,
+   "style": 0.041,
+   "detail": {
+    "themes": 0.011,
+    "longueur": 0.005,
+    "structure": 0.004
+   },
+   "ic": [
+    0.011,
+    0.029
+   ]
+  },
+  {
+   "a": "uk_commons",
+   "b": "senat",
+   "cible": "arousal",
+   "ecart": -0.024,
+   "composition": -0.008,
+   "style": -0.016,
+   "detail": {
+    "themes": -0.004,
+    "longueur": -0.001,
+    "structure": -0.002
+   },
+   "ic": [
+    -0.014,
+    -0.003
+   ]
+  },
+  {
+   "a": "us_congress",
+   "b": "senat",
+   "cible": "valence",
+   "ecart": -0.105,
+   "composition": -0.056,
+   "style": -0.048,
+   "detail": {
+    "themes": -0.036,
+    "longueur": -0.013,
+    "structure": -0.007
+   },
+   "ic": [
+    -0.076,
+    -0.036
+   ]
+  },
+  {
+   "a": "us_congress",
+   "b": "senat",
+   "cible": "arousal",
+   "ecart": 0.064,
+   "composition": 0.024,
+   "style": 0.04,
+   "detail": {
+    "themes": 0.014,
+    "longueur": 0.003,
+    "structure": 0.007
+   },
+   "ic": [
+    0.014,
+    0.034
+   ]
+  }
+ ],
+ "profils": [
+  {
+   "source": "assemblee",
+   "marqueur": "indignation",
+   "valeur": 0.33
+  },
+  {
+   "source": "assemblee",
+   "marqueur": "attaque",
+   "valeur": 0.337
+  },
+  {
+   "source": "assemblee",
+   "marqueur": "ironie",
+   "valeur": 0.229
+  },
+  {
+   "source": "assemblee",
+   "marqueur": "alarme",
+   "valeur": 0.225
+  },
+  {
+   "source": "assemblee",
+   "marqueur": "solennite",
+   "valeur": 0.237
+  },
+  {
+   "source": "senat",
+   "marqueur": "indignation",
+   "valeur": 0.15
+  },
+  {
+   "source": "senat",
+   "marqueur": "attaque",
+   "valeur": 0.594
+  },
+  {
+   "source": "senat",
+   "marqueur": "ironie",
+   "valeur": 0.525
+  },
+  {
+   "source": "senat",
+   "marqueur": "alarme",
+   "valeur": 0.146
+  },
+  {
+   "source": "senat",
+   "marqueur": "solennite",
+   "valeur": 0.192
+  },
+  {
+   "source": "uk_commons",
+   "marqueur": "indignation",
+   "valeur": 0.571
+  },
+  {
+   "source": "uk_commons",
+   "marqueur": "attaque",
+   "valeur": 0.529
+  },
+  {
+   "source": "uk_commons",
+   "marqueur": "ironie",
+   "valeur": 0.336
+  },
+  {
+   "source": "uk_commons",
+   "marqueur": "alarme",
+   "valeur": 0.261
+  },
+  {
+   "source": "uk_commons",
+   "marqueur": "solennite",
+   "valeur": 0.109
+  },
+  {
+   "source": "us_congress",
+   "marqueur": "indignation",
+   "valeur": 0.385
+  },
+  {
+   "source": "us_congress",
+   "marqueur": "attaque",
+   "valeur": 0.168
+  },
+  {
+   "source": "us_congress",
+   "marqueur": "ironie",
+   "valeur": 0.305
+  },
+  {
+   "source": "us_congress",
+   "marqueur": "alarme",
+   "valeur": 0.165
+  },
+  {
+   "source": "us_congress",
+   "marqueur": "solennite",
+   "valeur": 0.329
+  },
+  {
+   "source": "italia",
+   "marqueur": "indignation",
+   "valeur": 0.34
+  },
+  {
+   "source": "italia",
+   "marqueur": "attaque",
+   "valeur": 0.333
+  },
+  {
+   "source": "italia",
+   "marqueur": "ironie",
+   "valeur": 0.485
+  },
+  {
+   "source": "italia",
+   "marqueur": "alarme",
+   "valeur": 0.199
+  },
+  {
+   "source": "italia",
+   "marqueur": "solennite",
+   "valeur": 0.531
+  }
+ ],
+ "chocs": [
+  {
+   "choc": "covid",
+   "source": "assemblee",
+   "t_demi": 2.655,
+   "cliquet": 0.041,
+   "contagion": 0.73,
+   "q": 0.021
+  },
+  {
+   "choc": "covid",
+   "source": "senat",
+   "t_demi": 3.667,
+   "cliquet": 0.056,
+   "contagion": 0.589,
+   "q": 0.006
+  },
+  {
+   "choc": "covid",
+   "source": "us_congress",
+   "t_demi": 3.768,
+   "cliquet": 0.071,
+   "contagion": 0.613,
+   "q": 0.092
+  },
+  {
+   "choc": "covid",
+   "source": "italia",
+   "t_demi": 6.026,
+   "cliquet": 0.073,
+   "contagion": 0.349,
+   "q": 0.138
+  },
+  {
+   "choc": "lehman",
+   "source": "assemblee",
+   "t_demi": 2.738,
+   "cliquet": 0.047,
+   "contagion": 0.685,
+   "q": 0.19
+  },
+  {
+   "choc": "lehman",
+   "source": "senat",
+   "t_demi": 3.135,
+   "cliquet": 0.01,
+   "contagion": 0.774,
+   "q": 0.115
+  },
+  {
+   "choc": "lehman",
+   "source": "uk_commons",
+   "t_demi": 3.415,
+   "cliquet": 0.033,
+   "contagion": 0.339,
+   "q": 0.062
+  },
+  {
+   "choc": "lehman",
+   "source": "us_congress",
+   "t_demi": 5.049,
+   "cliquet": 0.045,
+   "contagion": 0.407,
+   "q": 0.06
+  }
+ ],
+ "reponses": [
+  {
+   "choc": "covid",
+   "source": "assemblee",
+   "k": 0,
+   "y": 0.396
+  },
+  {
+   "choc": "covid",
+   "source": "assemblee",
+   "k": 1,
+   "y": 0.338
+  },
+  {
+   "choc": "covid",
+   "source": "assemblee",
+   "k": 2,
+   "y": 0.216
+  },
+  {
+   "choc": "covid",
+   "source": "assemblee",
+   "k": 3,
+   "y": 0.189
+  },
+  {
+   "choc": "covid",
+   "source": "assemblee",
+   "k": 4,
+   "y": 0.133
+  },
+  {
+   "choc": "covid",
+   "source": "assemblee",
+   "k": 5,
+   "y": 0.126
+  },
+  {
+   "choc": "covid",
+   "source": "assemblee",
+   "k": 6,
+   "y": 0.118
+  },
+  {
+   "choc": "covid",
+   "source": "assemblee",
+   "k": 7,
+   "y": 0.064
+  },
+  {
+   "choc": "covid",
+   "source": "assemblee",
+   "k": 8,
+   "y": 0.072
+  },
+  {
+   "choc": "covid",
+   "source": "assemblee",
+   "k": 9,
+   "y": 0.067
+  },
+  {
+   "choc": "covid",
+   "source": "assemblee",
+   "k": 10,
+   "y": 0.059
+  },
+  {
+   "choc": "covid",
+   "source": "assemblee",
+   "k": 11,
+   "y": 0.054
+  },
+  {
+   "choc": "covid",
+   "source": "assemblee",
+   "k": 12,
+   "y": 0.065
+  },
+  {
+   "choc": "covid",
+   "source": "assemblee",
+   "k": 13,
+   "y": 0.033
+  },
+  {
+   "choc": "covid",
+   "source": "assemblee",
+   "k": 14,
+   "y": 0.062
+  },
+  {
+   "choc": "covid",
+   "source": "assemblee",
+   "k": 15,
+   "y": 0.02
+  },
+  {
+   "choc": "covid",
+   "source": "assemblee",
+   "k": 16,
+   "y": 0.04
+  },
+  {
+   "choc": "covid",
+   "source": "assemblee",
+   "k": 17,
+   "y": 0.033
+  },
+  {
+   "choc": "covid",
+   "source": "assemblee",
+   "k": 18,
+   "y": 0.044
+  },
+  {
+   "choc": "covid",
+   "source": "assemblee",
+   "k": 19,
+   "y": 0.099
+  },
+  {
+   "choc": "covid",
+   "source": "assemblee",
+   "k": 20,
+   "y": 0.076
+  },
+  {
+   "choc": "covid",
+   "source": "assemblee",
+   "k": 21,
+   "y": 0.027
+  },
+  {
+   "choc": "covid",
+   "source": "assemblee",
+   "k": 22,
+   "y": 0.066
+  },
+  {
+   "choc": "covid",
+   "source": "assemblee",
+   "k": 23,
+   "y": 0.042
+  },
+  {
+   "choc": "covid",
+   "source": "assemblee",
+   "k": 24,
+   "y": 0.058
+  },
+  {
+   "choc": "covid",
+   "source": "assemblee",
+   "k": 25,
+   "y": 0.05
+  },
+  {
+   "choc": "covid",
+   "source": "assemblee",
+   "k": 26,
+   "y": 0.026
+  },
+  {
+   "choc": "covid",
+   "source": "senat",
+   "k": 0,
+   "y": 0.513
+  },
+  {
+   "choc": "covid",
+   "source": "senat",
+   "k": 1,
+   "y": 0.435
+  },
+  {
+   "choc": "covid",
+   "source": "senat",
+   "k": 2,
+   "y": 0.355
+  },
+  {
+   "choc": "covid",
+   "source": "senat",
+   "k": 3,
+   "y": 0.301
+  },
+  {
+   "choc": "covid",
+   "source": "senat",
+   "k": 4,
+   "y": 0.283
+  },
+  {
+   "choc": "covid",
+   "source": "senat",
+   "k": 5,
+   "y": 0.216
+  },
+  {
+   "choc": "covid",
+   "source": "senat",
+   "k": 6,
+   "y": 0.193
+  },
+  {
+   "choc": "covid",
+   "source": "senat",
+   "k": 7,
+   "y": 0.197
+  },
+  {
+   "choc": "covid",
+   "source": "senat",
+   "k": 8,
+   "y": 0.174
+  },
+  {
+   "choc": "covid",
+   "source": "senat",
+   "k": 9,
+   "y": 0.141
+  },
+  {
+   "choc": "covid",
+   "source": "senat",
+   "k": 10,
+   "y": 0.099
+  },
+  {
+   "choc": "covid",
+   "source": "senat",
+   "k": 11,
+   "y": 0.07
+  },
+  {
+   "choc": "covid",
+   "source": "senat",
+   "k": 12,
+   "y": 0.107
+  },
+  {
+   "choc": "covid",
+   "source": "senat",
+   "k": 13,
+   "y": 0.095
+  },
+  {
+   "choc": "covid",
+   "source": "senat",
+   "k": 14,
+   "y": 0.11
+  },
+  {
+   "choc": "covid",
+   "source": "senat",
+   "k": 15,
+   "y": 0.104
+  },
+  {
+   "choc": "covid",
+   "source": "senat",
+   "k": 16,
+   "y": 0.069
+  },
+  {
+   "choc": "covid",
+   "source": "senat",
+   "k": 17,
+   "y": 0.07
+  },
+  {
+   "choc": "covid",
+   "source": "senat",
+   "k": 18,
+   "y": 0.071
+  },
+  {
+   "choc": "covid",
+   "source": "senat",
+   "k": 19,
+   "y": 0.071
+  },
+  {
+   "choc": "covid",
+   "source": "senat",
+   "k": 20,
+   "y": 0.077
+  },
+  {
+   "choc": "covid",
+   "source": "senat",
+   "k": 21,
+   "y": 0.095
+  },
+  {
+   "choc": "covid",
+   "source": "senat",
+   "k": 22,
+   "y": 0.073
+  },
+  {
+   "choc": "covid",
+   "source": "senat",
+   "k": 23,
+   "y": 0.069
+  },
+  {
+   "choc": "covid",
+   "source": "senat",
+   "k": 24,
+   "y": 0.055
+  },
+  {
+   "choc": "covid",
+   "source": "senat",
+   "k": 25,
+   "y": 0.044
+  },
+  {
+   "choc": "covid",
+   "source": "senat",
+   "k": 26,
+   "y": 0.044
+  },
+  {
+   "choc": "covid",
+   "source": "us_congress",
+   "k": 0,
+   "y": 0.294
+  },
+  {
+   "choc": "covid",
+   "source": "us_congress",
+   "k": 1,
+   "y": 0.303
+  },
+  {
+   "choc": "covid",
+   "source": "us_congress",
+   "k": 2,
+   "y": 0.282
+  },
+  {
+   "choc": "covid",
+   "source": "us_congress",
+   "k": 3,
+   "y": 0.224
+  },
+  {
+   "choc": "covid",
+   "source": "us_congress",
+   "k": 4,
+   "y": 0.172
+  },
+  {
+   "choc": "covid",
+   "source": "us_congress",
+   "k": 5,
+   "y": 0.167
+  },
+  {
+   "choc": "covid",
+   "source": "us_congress",
+   "k": 6,
+   "y": 0.147
+  },
+  {
+   "choc": "covid",
+   "source": "us_congress",
+   "k": 7,
+   "y": 0.179
+  },
+  {
+   "choc": "covid",
+   "source": "us_congress",
+   "k": 8,
+   "y": 0.11
+  },
+  {
+   "choc": "covid",
+   "source": "us_congress",
+   "k": 9,
+   "y": 0.122
+  },
+  {
+   "choc": "covid",
+   "source": "us_congress",
+   "k": 10,
+   "y": 0.129
+  },
+  {
+   "choc": "covid",
+   "source": "us_congress",
+   "k": 11,
+   "y": 0.092
+  },
+  {
+   "choc": "covid",
+   "source": "us_congress",
+   "k": 12,
+   "y": 0.096
+  },
+  {
+   "choc": "covid",
+   "source": "us_congress",
+   "k": 13,
+   "y": 0.111
+  },
+  {
+   "choc": "covid",
+   "source": "us_congress",
+   "k": 14,
+   "y": 0.12
+  },
+  {
+   "choc": "covid",
+   "source": "us_congress",
+   "k": 15,
+   "y": 0.094
+  },
+  {
+   "choc": "covid",
+   "source": "us_congress",
+   "k": 16,
+   "y": 0.067
+  },
+  {
+   "choc": "covid",
+   "source": "us_congress",
+   "k": 17,
+   "y": 0.07
+  },
+  {
+   "choc": "covid",
+   "source": "us_congress",
+   "k": 18,
+   "y": 0.058
+  },
+  {
+   "choc": "covid",
+   "source": "us_congress",
+   "k": 19,
+   "y": 0.076
+  },
+  {
+   "choc": "covid",
+   "source": "us_congress",
+   "k": 20,
+   "y": 0.091
+  },
+  {
+   "choc": "covid",
+   "source": "us_congress",
+   "k": 21,
+   "y": 0.069
+  },
+  {
+   "choc": "covid",
+   "source": "us_congress",
+   "k": 22,
+   "y": 0.052
+  },
+  {
+   "choc": "covid",
+   "source": "us_congress",
+   "k": 23,
+   "y": 0.077
+  },
+  {
+   "choc": "covid",
+   "source": "us_congress",
+   "k": 24,
+   "y": 0.091
+  },
+  {
+   "choc": "covid",
+   "source": "us_congress",
+   "k": 25,
+   "y": 0.041
+  },
+  {
+   "choc": "covid",
+   "source": "us_congress",
+   "k": 26,
+   "y": 0.032
+  },
+  {
+   "choc": "covid",
+   "source": "italia",
+   "k": 0,
+   "y": 0.353
+  },
+  {
+   "choc": "covid",
+   "source": "italia",
+   "k": 1,
+   "y": 0.342
+  },
+  {
+   "choc": "covid",
+   "source": "italia",
+   "k": 2,
+   "y": 0.284
+  },
+  {
+   "choc": "covid",
+   "source": "italia",
+   "k": 3,
+   "y": 0.233
+  },
+  {
+   "choc": "covid",
+   "source": "italia",
+   "k": 4,
+   "y": 0.275
+  },
+  {
+   "choc": "covid",
+   "source": "italia",
+   "k": 5,
+   "y": 0.277
+  },
+  {
+   "choc": "covid",
+   "source": "italia",
+   "k": 6,
+   "y": 0.213
+  },
+  {
+   "choc": "covid",
+   "source": "italia",
+   "k": 7,
+   "y": 0.198
+  },
+  {
+   "choc": "covid",
+   "source": "italia",
+   "k": 8,
+   "y": 0.192
+  },
+  {
+   "choc": "covid",
+   "source": "italia",
+   "k": 9,
+   "y": 0.176
+  },
+  {
+   "choc": "covid",
+   "source": "italia",
+   "k": 10,
+   "y": 0.19
+  },
+  {
+   "choc": "covid",
+   "source": "italia",
+   "k": 11,
+   "y": 0.184
+  },
+  {
+   "choc": "covid",
+   "source": "italia",
+   "k": 12,
+   "y": 0.166
+  },
+  {
+   "choc": "covid",
+   "source": "italia",
+   "k": 13,
+   "y": 0.121
+  },
+  {
+   "choc": "covid",
+   "source": "italia",
+   "k": 14,
+   "y": 0.144
+  },
+  {
+   "choc": "covid",
+   "source": "italia",
+   "k": 15,
+   "y": 0.126
+  },
+  {
+   "choc": "covid",
+   "source": "italia",
+   "k": 16,
+   "y": 0.12
+  },
+  {
+   "choc": "covid",
+   "source": "italia",
+   "k": 17,
+   "y": 0.075
+  },
+  {
+   "choc": "covid",
+   "source": "italia",
+   "k": 18,
+   "y": 0.088
+  },
+  {
+   "choc": "covid",
+   "source": "italia",
+   "k": 19,
+   "y": 0.137
+  },
+  {
+   "choc": "covid",
+   "source": "italia",
+   "k": 20,
+   "y": 0.121
+  },
+  {
+   "choc": "covid",
+   "source": "italia",
+   "k": 21,
+   "y": 0.1
+  },
+  {
+   "choc": "covid",
+   "source": "italia",
+   "k": 22,
+   "y": 0.125
+  },
+  {
+   "choc": "covid",
+   "source": "italia",
+   "k": 23,
+   "y": 0.095
+  },
+  {
+   "choc": "covid",
+   "source": "italia",
+   "k": 24,
+   "y": 0.042
+  },
+  {
+   "choc": "covid",
+   "source": "italia",
+   "k": 25,
+   "y": 0.076
+  },
+  {
+   "choc": "covid",
+   "source": "italia",
+   "k": 26,
+   "y": 0.063
+  },
+  {
+   "choc": "lehman",
+   "source": "assemblee",
+   "k": 0,
+   "y": 0.309
+  },
+  {
+   "choc": "lehman",
+   "source": "assemblee",
+   "k": 1,
+   "y": 0.277
+  },
+  {
+   "choc": "lehman",
+   "source": "assemblee",
+   "k": 2,
+   "y": 0.233
+  },
+  {
+   "choc": "lehman",
+   "source": "assemblee",
+   "k": 3,
+   "y": 0.195
+  },
+  {
+   "choc": "lehman",
+   "source": "assemblee",
+   "k": 4,
+   "y": 0.111
+  },
+  {
+   "choc": "lehman",
+   "source": "assemblee",
+   "k": 5,
+   "y": 0.103
+  },
+  {
+   "choc": "lehman",
+   "source": "assemblee",
+   "k": 6,
+   "y": 0.128
+  },
+  {
+   "choc": "lehman",
+   "source": "assemblee",
+   "k": 7,
+   "y": 0.08
+  },
+  {
+   "choc": "lehman",
+   "source": "assemblee",
+   "k": 8,
+   "y": 0.111
+  },
+  {
+   "choc": "lehman",
+   "source": "assemblee",
+   "k": 9,
+   "y": 0.092
+  },
+  {
+   "choc": "lehman",
+   "source": "assemblee",
+   "k": 10,
+   "y": 0.102
+  },
+  {
+   "choc": "lehman",
+   "source": "assemblee",
+   "k": 11,
+   "y": 0.051
+  },
+  {
+   "choc": "lehman",
+   "source": "assemblee",
+   "k": 12,
+   "y": 0.075
+  },
+  {
+   "choc": "lehman",
+   "source": "assemblee",
+   "k": 13,
+   "y": 0.049
+  },
+  {
+   "choc": "lehman",
+   "source": "assemblee",
+   "k": 14,
+   "y": 0.024
+  },
+  {
+   "choc": "lehman",
+   "source": "assemblee",
+   "k": 15,
+   "y": 0.072
+  },
+  {
+   "choc": "lehman",
+   "source": "assemblee",
+   "k": 16,
+   "y": 0.039
+  },
+  {
+   "choc": "lehman",
+   "source": "assemblee",
+   "k": 17,
+   "y": 0.049
+  },
+  {
+   "choc": "lehman",
+   "source": "assemblee",
+   "k": 18,
+   "y": 0.059
+  },
+  {
+   "choc": "lehman",
+   "source": "assemblee",
+   "k": 19,
+   "y": 0.05
+  },
+  {
+   "choc": "lehman",
+   "source": "assemblee",
+   "k": 20,
+   "y": 0.053
+  },
+  {
+   "choc": "lehman",
+   "source": "assemblee",
+   "k": 21,
+   "y": 0.044
+  },
+  {
+   "choc": "lehman",
+   "source": "assemblee",
+   "k": 22,
+   "y": 0.037
+  },
+  {
+   "choc": "lehman",
+   "source": "assemblee",
+   "k": 23,
+   "y": 0.063
+  },
+  {
+   "choc": "lehman",
+   "source": "assemblee",
+   "k": 24,
+   "y": 0.048
+  },
+  {
+   "choc": "lehman",
+   "source": "assemblee",
+   "k": 25,
+   "y": 0.043
+  },
+  {
+   "choc": "lehman",
+   "source": "assemblee",
+   "k": 26,
+   "y": 0.029
+  },
+  {
+   "choc": "lehman",
+   "source": "senat",
+   "k": 0,
+   "y": 0.306
+  },
+  {
+   "choc": "lehman",
+   "source": "senat",
+   "k": 1,
+   "y": 0.252
+  },
+  {
+   "choc": "lehman",
+   "source": "senat",
+   "k": 2,
+   "y": 0.19
+  },
+  {
+   "choc": "lehman",
+   "source": "senat",
+   "k": 3,
+   "y": 0.142
+  },
+  {
+   "choc": "lehman",
+   "source": "senat",
+   "k": 4,
+   "y": 0.13
+  },
+  {
+   "choc": "lehman",
+   "source": "senat",
+   "k": 5,
+   "y": 0.094
+  },
+  {
+   "choc": "lehman",
+   "source": "senat",
+   "k": 6,
+   "y": 0.112
+  },
+  {
+   "choc": "lehman",
+   "source": "senat",
+   "k": 7,
+   "y": 0.07
+  },
+  {
+   "choc": "lehman",
+   "source": "senat",
+   "k": 8,
+   "y": 0.054
+  },
+  {
+   "choc": "lehman",
+   "source": "senat",
+   "k": 9,
+   "y": 0.04
+  },
+  {
+   "choc": "lehman",
+   "source": "senat",
+   "k": 10,
+   "y": 0.05
+  },
+  {
+   "choc": "lehman",
+   "source": "senat",
+   "k": 11,
+   "y": 0.041
+  },
+  {
+   "choc": "lehman",
+   "source": "senat",
+   "k": 12,
+   "y": 0.028
+  },
+  {
+   "choc": "lehman",
+   "source": "senat",
+   "k": 13,
+   "y": 0
+  },
+  {
+   "choc": "lehman",
+   "source": "senat",
+   "k": 14,
+   "y": 0.013
+  },
+  {
+   "choc": "lehman",
+   "source": "senat",
+   "k": 15,
+   "y": 0
+  },
+  {
+   "choc": "lehman",
+   "source": "senat",
+   "k": 16,
+   "y": 0.028
+  },
+  {
+   "choc": "lehman",
+   "source": "senat",
+   "k": 17,
+   "y": 0.029
+  },
+  {
+   "choc": "lehman",
+   "source": "senat",
+   "k": 18,
+   "y": 0.044
+  },
+  {
+   "choc": "lehman",
+   "source": "senat",
+   "k": 19,
+   "y": 0.022
+  },
+  {
+   "choc": "lehman",
+   "source": "senat",
+   "k": 20,
+   "y": 0.006
+  },
+  {
+   "choc": "lehman",
+   "source": "senat",
+   "k": 21,
+   "y": 0
+  },
+  {
+   "choc": "lehman",
+   "source": "senat",
+   "k": 22,
+   "y": 0.005
+  },
+  {
+   "choc": "lehman",
+   "source": "senat",
+   "k": 23,
+   "y": 0
+  },
+  {
+   "choc": "lehman",
+   "source": "senat",
+   "k": 24,
+   "y": 0.006
+  },
+  {
+   "choc": "lehman",
+   "source": "senat",
+   "k": 25,
+   "y": 0.031
+  },
+  {
+   "choc": "lehman",
+   "source": "senat",
+   "k": 26,
+   "y": 0.043
+  },
+  {
+   "choc": "lehman",
+   "source": "uk_commons",
+   "k": 0,
+   "y": 0.352
+  },
+  {
+   "choc": "lehman",
+   "source": "uk_commons",
+   "k": 1,
+   "y": 0.314
+  },
+  {
+   "choc": "lehman",
+   "source": "uk_commons",
+   "k": 2,
+   "y": 0.217
+  },
+  {
+   "choc": "lehman",
+   "source": "uk_commons",
+   "k": 3,
+   "y": 0.212
+  },
+  {
+   "choc": "lehman",
+   "source": "uk_commons",
+   "k": 4,
+   "y": 0.159
+  },
+  {
+   "choc": "lehman",
+   "source": "uk_commons",
+   "k": 5,
+   "y": 0.163
+  },
+  {
+   "choc": "lehman",
+   "source": "uk_commons",
+   "k": 6,
+   "y": 0.12
+  },
+  {
+   "choc": "lehman",
+   "source": "uk_commons",
+   "k": 7,
+   "y": 0.133
+  },
+  {
+   "choc": "lehman",
+   "source": "uk_commons",
+   "k": 8,
+   "y": 0.124
+  },
+  {
+   "choc": "lehman",
+   "source": "uk_commons",
+   "k": 9,
+   "y": 0.11
+  },
+  {
+   "choc": "lehman",
+   "source": "uk_commons",
+   "k": 10,
+   "y": 0.087
+  },
+  {
+   "choc": "lehman",
+   "source": "uk_commons",
+   "k": 11,
+   "y": 0.033
+  },
+  {
+   "choc": "lehman",
+   "source": "uk_commons",
+   "k": 12,
+   "y": 0.07
+  },
+  {
+   "choc": "lehman",
+   "source": "uk_commons",
+   "k": 13,
+   "y": 0.045
+  },
+  {
+   "choc": "lehman",
+   "source": "uk_commons",
+   "k": 14,
+   "y": 0.092
+  },
+  {
+   "choc": "lehman",
+   "source": "uk_commons",
+   "k": 15,
+   "y": 0.037
+  },
+  {
+   "choc": "lehman",
+   "source": "uk_commons",
+   "k": 16,
+   "y": 0.033
+  },
+  {
+   "choc": "lehman",
+   "source": "uk_commons",
+   "k": 17,
+   "y": 0.027
+  },
+  {
+   "choc": "lehman",
+   "source": "uk_commons",
+   "k": 18,
+   "y": 0.05
+  },
+  {
+   "choc": "lehman",
+   "source": "uk_commons",
+   "k": 19,
+   "y": 0.002
+  },
+  {
+   "choc": "lehman",
+   "source": "uk_commons",
+   "k": 20,
+   "y": 0.014
+  },
+  {
+   "choc": "lehman",
+   "source": "uk_commons",
+   "k": 21,
+   "y": 0
+  },
+  {
+   "choc": "lehman",
+   "source": "uk_commons",
+   "k": 22,
+   "y": 0.03
+  },
+  {
+   "choc": "lehman",
+   "source": "uk_commons",
+   "k": 23,
+   "y": 0.046
+  },
+  {
+   "choc": "lehman",
+   "source": "uk_commons",
+   "k": 24,
+   "y": 0.012
+  },
+  {
+   "choc": "lehman",
+   "source": "uk_commons",
+   "k": 25,
+   "y": 0.025
+  },
+  {
+   "choc": "lehman",
+   "source": "uk_commons",
+   "k": 26,
+   "y": 0.025
+  },
+  {
+   "choc": "lehman",
+   "source": "us_congress",
+   "k": 0,
+   "y": 0.41
+  },
+  {
+   "choc": "lehman",
+   "source": "us_congress",
+   "k": 1,
+   "y": 0.362
+  },
+  {
+   "choc": "lehman",
+   "source": "us_congress",
+   "k": 2,
+   "y": 0.349
+  },
+  {
+   "choc": "lehman",
+   "source": "us_congress",
+   "k": 3,
+   "y": 0.301
+  },
+  {
+   "choc": "lehman",
+   "source": "us_congress",
+   "k": 4,
+   "y": 0.267
+  },
+  {
+   "choc": "lehman",
+   "source": "us_congress",
+   "k": 5,
+   "y": 0.242
+  },
+  {
+   "choc": "lehman",
+   "source": "us_congress",
+   "k": 6,
+   "y": 0.203
+  },
+  {
+   "choc": "lehman",
+   "source": "us_congress",
+   "k": 7,
+   "y": 0.172
+  },
+  {
+   "choc": "lehman",
+   "source": "us_congress",
+   "k": 8,
+   "y": 0.137
+  },
+  {
+   "choc": "lehman",
+   "source": "us_congress",
+   "k": 9,
+   "y": 0.15
+  },
+  {
+   "choc": "lehman",
+   "source": "us_congress",
+   "k": 10,
+   "y": 0.126
+  },
+  {
+   "choc": "lehman",
+   "source": "us_congress",
+   "k": 11,
+   "y": 0.11
+  },
+  {
+   "choc": "lehman",
+   "source": "us_congress",
+   "k": 12,
+   "y": 0.099
+  },
+  {
+   "choc": "lehman",
+   "source": "us_congress",
+   "k": 13,
+   "y": 0.101
+  },
+  {
+   "choc": "lehman",
+   "source": "us_congress",
+   "k": 14,
+   "y": 0.137
+  },
+  {
+   "choc": "lehman",
+   "source": "us_congress",
+   "k": 15,
+   "y": 0.088
+  },
+  {
+   "choc": "lehman",
+   "source": "us_congress",
+   "k": 16,
+   "y": 0.103
+  },
+  {
+   "choc": "lehman",
+   "source": "us_congress",
+   "k": 17,
+   "y": 0.08
+  },
+  {
+   "choc": "lehman",
+   "source": "us_congress",
+   "k": 18,
+   "y": 0.084
+  },
+  {
+   "choc": "lehman",
+   "source": "us_congress",
+   "k": 19,
+   "y": 0.036
+  },
+  {
+   "choc": "lehman",
+   "source": "us_congress",
+   "k": 20,
+   "y": 0.092
+  },
+  {
+   "choc": "lehman",
+   "source": "us_congress",
+   "k": 21,
+   "y": 0.069
+  },
+  {
+   "choc": "lehman",
+   "source": "us_congress",
+   "k": 22,
+   "y": 0.043
+  },
+  {
+   "choc": "lehman",
+   "source": "us_congress",
+   "k": 23,
+   "y": 0.07
+  },
+  {
+   "choc": "lehman",
+   "source": "us_congress",
+   "k": 24,
+   "y": 0.06
+  },
+  {
+   "choc": "lehman",
+   "source": "us_congress",
+   "k": 25,
+   "y": 0.067
+  },
+  {
+   "choc": "lehman",
+   "source": "us_congress",
+   "k": 26,
+   "y": 0.057
+  }
+ ],
+ "explications": [
+  {
+   "a": "uk_commons",
+   "b": "assemblee",
+   "texte": "Texte d'exemple, rédigé à partir des seuls agrégats."
+  }
+ ]
+}
