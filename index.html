@@ -87,7 +87,6 @@ body { background: radial-gradient(1200px 600px at 80% -10%, rgba(255,92,92,.12)
 .lang-btn { font-family: var(--font-mono); }
 .banner { background: rgba(255,181,71,.08); color: var(--style); border-block: 1px solid rgba(255,181,71,.2); font-family:var(--font-mono); font-size: 12px; }
 #accueil { position: relative; padding: 88px 0 72px; }
-#accueil::before { content:""; position:absolute; inset:0 -24px; z-index:-1; background-image: linear-gradient(var(--line) 1px, transparent 1px), linear-gradient(90deg, var(--line) 1px, transparent 1px); background-size: 48px 48px; -webkit-mask-image: linear-gradient(180deg, #000 40%, transparent); mask-image: linear-gradient(180deg, #000 40%, transparent); }
 #accueil h1 { font-size: clamp(40px, 7vw, 80px); font-weight: 700; letter-spacing: -0.04em; background: linear-gradient(90deg, #fff 30%, #ff8f8f); -webkit-background-clip: text; background-clip: text; color: transparent; }
 .kicker { font-family:var(--font-mono); color: var(--sujet); }
 .kicker::before { content:"> "; }
@@ -98,16 +97,34 @@ body { background: radial-gradient(1200px 600px at 80% -10%, rgba(255,92,92,.12)
 .cta { background: var(--accent); color: #0b0e14; box-shadow: 0 0 24px rgba(255,92,92,.45); }
 section { border-color: var(--line); }
 section:not(#accueil) > h2 { font-size: 30px; letter-spacing: -0.02em; }
-.card { background: rgba(18,23,34,.75); backdrop-filter: blur(6px); }
+.card { background: rgba(18,23,34,.62); backdrop-filter: blur(2px); }
 .card h3 { font-family:var(--font-mono); font-size: 12px; text-transform: uppercase; letter-spacing: .12em; color: var(--muted); }
 select { background: #0f131c; border-color: var(--line); border-radius: 10px; }
-.controls { background: var(--surface); border: 1px solid var(--line); border-radius: 14px; padding: 14px; }
+.controls { background: rgba(18,23,34,.62); border: 1px solid var(--line); border-radius: 14px; padding: 14px; }
 table.t, .hint, #meta-line { font-family:var(--font-mono); }
 .sig { text-shadow: 0 0 10px rgba(62,224,143,.5); }
 .soon { font-family:var(--font-mono); font-size: 13px; }
 .soon::before { content:"◌ "; color: var(--style); }
-@media (max-width:700px){ .controls { padding: 10px; } #accueil::before { inset: 0 -16px; } }
+@media (max-width:700px){ .controls { padding: 10px; } }
 #code-link { overflow-wrap: anywhere; }
+/* ---------- Carte du monde en arrière-plan ---------- */
+.carte { position: fixed; inset: 0; z-index: -1; pointer-events: none; }
+.carte svg { display: block; width: 100%; height: 100%; overflow: visible; }
+.carte image { opacity: .85; }
+#carte-arc { fill: none; stroke: var(--accent); stroke-linecap: round; opacity: .75; animation: flux 1.2s linear infinite; }
+@keyframes flux { to { stroke-dashoffset: calc(var(--pas) * -1); } }
+.pt .coeur { fill: var(--accent); opacity: .5; transition: opacity .3s; }
+.pt .halo { fill: var(--accent); opacity: 0; transition: opacity .3s; }
+.pt .onde { fill: none; stroke: var(--accent); opacity: 0; transform-box: fill-box; transform-origin: center; }
+.pt text { fill: var(--ink); opacity: 0; font-family: var(--font-mono); font-weight: 600; letter-spacing: .06em; text-transform: uppercase; transition: opacity .3s;
+  paint-order: stroke; stroke: var(--bg); stroke-linejoin: round; }
+.pt.on .coeur { opacity: 1; filter: drop-shadow(0 0 6px var(--accent)); }
+.pt.on .halo { opacity: .25; }
+.pt.on .onde { animation: onde 2s ease-out infinite; }
+.pt.on text { opacity: .95; }
+@keyframes onde { from { transform: scale(1); opacity: .9; } to { transform: scale(4.5); opacity: 0; } }
+@media (max-width: 700px) { .pt text { display: none; } }
+@media (prefers-reduced-motion: reduce) { .pt.on .onde, #carte-arc { animation: none; } }
 /* Sections encore vides : compactes */
 #invariance:has(#chart-inv > .soon), #pourquoi:has(#pourquoi-texte > .soon) { padding: 32px 0; }
 @media (max-width: 700px) {
@@ -126,6 +143,13 @@ table.t, .hint, #meta-line { font-family:var(--font-mono); }
 </style>
 </head>
 <body>
+<div class="carte" aria-hidden="true">
+  <svg id="carte" viewBox="110 48 360 92" preserveAspectRatio="xMidYMid meet">
+    <image href="carte-monde.svg" x="0" y="0" width="720" height="360"/>
+    <path id="carte-arc"/>
+    <g id="carte-pts"></g>
+  </svg>
+</div>
 <header class="topbar">
   <a class="brand" href="#accueil" data-i18n="brand"></a>
   <nav class="nav" aria-label="Sections">
@@ -377,6 +401,9 @@ table.t, .hint, #meta-line { font-family:var(--font-mono); }
   }
   /** Statut de meta dans la langue courante (statut_en en anglais, sinon rien). */
   function statut(m) { return state.lang === 'en' ? (m.statut_en || '') : (m.statut || ''); }
+  /* Carte : siège de chaque parlement (longitude, latitude) et position de l'étiquette. */
+  const SIEGES = { assemblee: [2.35, 48.86], senat: [2.34, 48.85], uk_commons: [-0.13, 51.5], us_congress: [-77.01, 38.89], italia: [12.48, 41.9] };
+  const ETIQ = { 'Royaume-Uni': ['end', -1, -0.6], 'France': ['start', 1, 0.4], 'Italie': ['start', 1, 0.9], 'États-Unis': ['end', -1, 0.4] };
   const PAYS_EN = { 'France': 'France', 'Royaume-Uni': 'United Kingdom', 'États-Unis': 'United States', 'Italie': 'Italy' };
   const SEUIL_ECART = 0.02;      // |écart| < 0,02 σ : écart négligeable
   const SEUIL_Q = 0.10;          // significativité : q corrigé (Benjamini-Hochberg 10 %)
@@ -461,6 +488,47 @@ table.t, .hint, #meta-line { font-family:var(--font-mono); }
     }).join('') : '<p class="soon">' + esc(t('soon')) + '</p>';
   }
 
+  /* ---------- Carte du monde (arrière-plan) ---------- */
+  const proj = ([lon, lat]) => [(lon + 180) * 2, (90 - lat) * 2];
+  /** Un point par pays ; allumé si l'un de ses parlements est A ou B. */
+  function rendreCarte() {
+    const svg = $('carte');
+    const m = svg.getScreenCTM();
+    const k = m && m.a ? 1 / m.a : 0.3;               // unités SVG par pixel écran
+    const P = liste('parlements').filter(p => SIEGES[p.id]);
+    const pays = [];
+    P.forEach(p => {
+      const cle = p.pays || p.id;
+      let g = pays.find(x => x.cle === cle);
+      if (!g) pays.push(g = { cle, ids: [], xy: proj(SIEGES[p.id]) });
+      g.ids.push(p.id);
+    });
+    const actif = g => g.ids.includes(state.a) || g.ids.includes(state.b);
+    $('carte-pts').innerHTML = pays.map(g => {
+      const [x, y] = g.xy;
+      const [ancre, dx, dy] = ETIQ[g.cle] || ['start', 1, 0.4];
+      const lib = state.lang === 'en' ? (PAYS_EN[g.cle] || g.cle) : g.cle;
+      return '<g class="pt' + (actif(g) ? ' on' : '') + '">'
+        + '<circle class="halo" cx="' + x + '" cy="' + y + '" r="' + 18 * k + '"/>'
+        + '<circle class="onde" cx="' + x + '" cy="' + y + '" r="' + 5 * k + '" stroke-width="' + 1.5 * k + '"/>'
+        + '<circle class="coeur" cx="' + x + '" cy="' + y + '" r="' + (actif(g) ? 5 : 4) * k + '"/>'
+        + '<text x="' + (x + dx * 12 * k) + '" y="' + (y + dy * 12 * k) + '" text-anchor="' + ancre + '" font-size="' + 12 * k
+        + '" stroke-width="' + 4 * k + '">' + esc(lib) + '</text></g>';
+    }).join('');
+    // Arc entre les deux pays comparés (s'ils diffèrent).
+    const ga = pays.find(g => g.ids.includes(state.a)), gb = pays.find(g => g.ids.includes(state.b));
+    const arc = $('carte-arc');
+    if (ga && gb && ga !== gb) {
+      const [x1, y1] = ga.xy, [x2, y2] = gb.xy;
+      const cx = (x1 + x2) / 2, cy = Math.min(y1, y2) - Math.hypot(x2 - x1, y2 - y1) * 0.3;
+      arc.setAttribute('d', 'M' + x1 + ' ' + y1 + 'Q' + cx + ' ' + cy + ' ' + x2 + ' ' + y2);
+      arc.setAttribute('stroke-width', 1.5 * k);
+      arc.setAttribute('stroke-dasharray', 6 * k + ' ' + 6 * k);
+      arc.style.setProperty('--pas', 12 * k);
+      arc.style.display = '';
+    } else arc.style.display = 'none';
+  }
+
   /* ---------- 2. Face-à-face ---------- */
   function remplirMenus() {
     const P = liste('parlements').filter(p => p.id);
@@ -510,7 +578,7 @@ table.t, .hint, #meta-line { font-family:var(--font-mono); }
     if (a === b) {
       msg.textContent = t('same'); msg.hidden = false;
       ['chart-decomp', 'chart-detail'].forEach(id => message(id, t('unavailable')));
-      rendreProfils(); rendrePourquoi();
+      rendreProfils(); rendrePourquoi(); rendreCarte();
       return;
     }
     const d = decomposition(a, b, cible);
@@ -542,6 +610,7 @@ table.t, .hint, #meta-line { font-family:var(--font-mono); }
     }
     rendreProfils();
     rendrePourquoi();
+    rendreCarte();
   }
   /** Profils A vs B ; noms de marqueurs lus dans profils. */
   function rendreProfils() {
@@ -698,7 +767,7 @@ table.t, .hint, #meta-line { font-family:var(--font-mono); }
     $('sel-cible').addEventListener('change', e => { state.cible = e.target.value; rendreFace(); rendreInvariance(); });
     $('sel-variante').addEventListener('change', e => { state.variante = e.target.value; rendreInvariance(); });
     $('lang-btn').addEventListener('click', () => { state.lang = state.lang === 'fr' ? 'en' : 'fr'; ecrire('fievre_lang', state.lang); toutRendre(); });
-    let rt; window.addEventListener('resize', () => { clearTimeout(rt); rt = setTimeout(() => { if (DATA) { rendreAudit(); rendreInvariance(); } }, 200); });
+    let rt; window.addEventListener('resize', () => { clearTimeout(rt); rt = setTimeout(() => { if (DATA) { rendreAudit(); rendreInvariance(); rendreCarte(); } }, 200); });
     const liens = [...document.querySelectorAll('.nav a')];
     const obs = new IntersectionObserver(es => es.forEach(e => {
       if (e.isIntersecting) liens.forEach(l => l.classList.toggle('active', l.getAttribute('href') === '#' + e.target.id));
