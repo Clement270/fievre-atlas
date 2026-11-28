@@ -240,10 +240,13 @@ table.t, .hint, #meta-line { font-family:var(--font-mono); }
   <!-- 5. Un même choc -->
   <section id="choc">
     <h2 data-i18n="nav_choc"></h2>
+    <div id="choc-controls" class="controls" hidden>
+      <label><span data-i18n="crise"></span><select id="sel-choc"></select></label>
+    </div>
     <p id="choc-sentence" class="sentence"></p>
     <div class="card">
       <div id="chart-choc" class="chart chart-lg"></div>
-      <p class="hint" data-i18n="choc_hint"></p>
+      <p id="choc-hint" class="hint"></p>
       <div id="choc-table" class="tablewrap"></div>
     </div>
   </section>
@@ -316,10 +319,14 @@ table.t, .hint, #meta-line { font-family:var(--font-mono); }
       inv_train: 'Construit sur', inv_test: 'Appliqué à', taux: 'Taux',
       audit_title: 'Audit de comparabilité',
       audit_sentence: "Pour la France et l'Italie, une partie des mesures est calculée sur une traduction anglaise ; pour le Royaume-Uni et les États-Unis, sur le texte natif.",
-      audit_hint: 'Couleur : part de zéros dans la famille de mesures (plus c’est foncé, plus la mesure est souvent vide). « trad. » = calculée sur traduction anglaise ; « orig. » = sur le texte d’origine. Survol : moyenne et écart-type.',
+      audit_hint: 'Couleur : part de zéros dans la famille de mesures (plus le rouge est vif, plus la mesure est souvent vide). « trad. » = calculée sur traduction anglaise ; « orig. » = sur le texte d’origine. Survol : moyenne et écart-type.',
       trad: 'trad.', orig: 'orig.', part_zeros: 'Part de zéros', moyenne: 'Moyenne', ecart_type: 'Écart-type',
       langue_calc: 'Langue de calcul',
-      choc_hint: 'Écart hebdomadaire de l’arousal (score proxy) par rapport à la normale, de 26 semaines avant à 26 semaines après le début de la crise COVID (semaine 0). Corrélation, pas causalité.',
+      choc_hint: 'Écart hebdomadaire de l’arousal (score proxy) par rapport à la normale, de 26 semaines avant à 26 semaines après {crise} (semaine 0 : {date}). Corrélation, pas causalité.',
+      crise: 'Crise', crise_covid: 'COVID-19 (mars 2020)', crise_lehman: 'Faillite de Lehman Brothers (sept. 2008)',
+      debut_covid: 'le début de la crise COVID', debut_lehman: 'la faillite de Lehman Brothers',
+      date_covid: 'confinement ou état d’urgence de chaque pays, 9-17 mars 2020', date_lehman: '15 septembre 2008',
+      absent_choc: 'Pas de données pour {p} sur cette crise.',
       semaines: 'Semaines depuis le choc', ecart_court: 'Écart (arousal, proxy)',
       choc_un: 'Un seul effet robuste, pour {p} : l’arousal {dir}{ret}. Ailleurs, rien de distinguable du hasard ({n} tests sur {t} nuls après correction).',
       choc_plus: '{k} effets robustes sur {t} tests ({noms}). Les autres sont nuls après correction.',
@@ -378,10 +385,14 @@ table.t, .hint, #meta-line { font-family:var(--font-mono); }
       inv_train: 'Built on', inv_test: 'Applied to', taux: 'Rate',
       audit_title: 'Comparability audit',
       audit_sentence: 'For France and Italy, part of the measures is computed on an English translation; for the United Kingdom and the United States, on the native text.',
-      audit_hint: 'Colour: share of zeros in the measure family (darker = more often empty). “transl.” = computed on English translation; “orig.” = on the original text. Hover: mean and standard deviation.',
+      audit_hint: 'Colour: share of zeros in the measure family (brighter red = more often empty). “transl.” = computed on English translation; “orig.” = on the original text. Hover: mean and standard deviation.',
       trad: 'transl.', orig: 'orig.', part_zeros: 'Share of zeros', moyenne: 'Mean', ecart_type: 'Std. dev.',
       langue_calc: 'Language of computation',
-      choc_hint: 'Weekly gap in arousal (proxy score) relative to normal, from 26 weeks before to 26 weeks after the start of the COVID crisis (week 0). Correlation, not causation.',
+      choc_hint: 'Weekly gap in arousal (proxy score) relative to normal, from 26 weeks before to 26 weeks after {crise} (week 0: {date}). Correlation, not causation.',
+      crise: 'Crisis', crise_covid: 'COVID-19 (March 2020)', crise_lehman: 'Lehman Brothers collapse (Sept. 2008)',
+      debut_covid: 'the start of the COVID crisis', debut_lehman: 'the Lehman Brothers collapse',
+      date_covid: 'lockdown or state of emergency in each country, 9-17 March 2020', date_lehman: '15 September 2008',
+      absent_choc: 'No data for {p} on this crisis.',
       semaines: 'Weeks since the shock', ecart_court: 'Gap (arousal, proxy)',
       choc_un: 'Only one robust effect, for {p}: arousal {dir}{ret}. Elsewhere, nothing distinguishable from chance ({n} of {t} tests null after correction).',
       choc_plus: '{k} robust effects out of {t} tests ({noms}). The others are null after correction.',
@@ -408,7 +419,7 @@ table.t, .hint, #meta-line { font-family:var(--font-mono); }
   const NOMS_EN = { assemblee: 'National Assembly', senat: 'Senate (France)', uk_commons: 'House of Commons',
     us_congress: 'US Congress', italia: 'Chamber of Deputies (Italy)' };
   /* Libellés courts pour les écrans étroits. */
-  const COURT = { fr: { assemblee: 'AN', senat: 'Sénat', uk_commons: 'Communes', us_congress: 'Congrès', italia: 'Italie' },
+  const COURT = { fr: { assemblee: 'Assemblée', senat: 'Sénat', uk_commons: 'Communes', us_congress: 'Congrès', italia: 'Italie' },
     en: { assemblee: 'Assembly', senat: 'Senate', uk_commons: 'Commons', us_congress: 'Congress', italia: 'Italy' } };
   const etroit = () => window.innerWidth < 700;
   const nomCourt = id => (etroit() && COURT[state.lang][id]) || nom(id);
@@ -435,10 +446,8 @@ table.t, .hint, #meta-line { font-family:var(--font-mono); }
   const SEUIL_ECART = 0.02;      // |écart| < 0,02 σ : écart négligeable
   const SEUIL_Q = 0.10;          // significativité : q corrigé (Benjamini-Hochberg 10 %)
   const FENETRE = 26;            // semaines après le choc
-  const CHOC = 'covid';
-  const VIVE = 'assemblee';      // source en couleur vive dans « Un même choc »
 
-  const state = { lang: 'fr', a: null, b: null, cible: 'valence', variante: null };
+  const state = { lang: 'fr', a: null, b: null, cible: 'valence', variante: null, choc: 'covid' };
   let DATA = null;
   const $ = id => document.getElementById(id);
 
@@ -716,6 +725,10 @@ table.t, .hint, #meta-line { font-family:var(--font-mono); }
   }
 
   /* ---------- 4. Audit ---------- */
+  /* Familles de mesures (préfixes des colonnes, cf. compare/audit.py du pipeline). */
+  const FAMILLES = { fr: { A_surface: 'Surface du texte', nrc_: 'Lexique NRC', glove_mean_: 'Vecteurs GloVe', native_: 'Mesures natives', en_: 'Mesures en anglais', ctx_: 'Contexte' },
+    en: { A_surface: 'Text surface', nrc_: 'NRC lexicon', glove_mean_: 'GloVe vectors', native_: 'Native measures', en_: 'English measures', ctx_: 'Context' } };
+  const libFam = f => { const l = FAMILLES[state.lang][f]; return l ? (etroit() ? l : l + ' <span style="opacity:.55">' + esc(f) + '</span>') : esc(f); };
   function rendreAudit() {
     const L = liste('audit').filter(r => r.famille && r.source);
     if (!L.length) { message('chart-audit', t('soon')); return; }
@@ -732,25 +745,39 @@ table.t, .hint, #meta-line { font-family:var(--font-mono); }
     }));
     const hov = fams.map(f => srcs.map(s => {
       const r = get(f, s); if (!r) return '';
-      let h = t('langue_calc') + ' : ' + esc(r.langue_de_calcul ?? '—');
+      let h = esc((FAMILLES[state.lang][f] || f) + ' (' + f + ')') + '<br>' + t('langue_calc') + ' : ' + esc(r.langue_de_calcul ?? '—');
       if (num(r.moyenne)) h += '<br>' + t('moyenne') + ' : ' + fmt(r.moyenne, 3);
       if (num(r.ecart_type)) h += '<br>' + t('ecart_type') + ' : ' + fmt(r.ecart_type, 3);
       return h;
     }));
     dessiner('chart-audit', [{
-      type: 'heatmap', x: srcs.map(nomCourt), y: fams, z: zz, zmin: 0, zmax: 1, text: txt, texttemplate: '%{text}', customdata: hov,
+      type: 'heatmap', x: srcs.map(id => COURT[state.lang][id] || nom(id)), y: fams.map(libFam), z: zz, zmin: 0, zmax: 1, text: txt, texttemplate: '%{text}', customdata: hov,
       showscale: !etroit(), textfont: { size: etroit() ? 10 : 12 },
       colorscale: [[0, css('--surface')], [1, css('--accent')]], xgap: 2, ygap: 2,
-      hovertemplate: '%{y} · %{x}<br>' + t('part_zeros') + ' : %{z:.2f}<br>%{customdata}<extra></extra>',
+      hovertemplate: '%{x}<br>' + t('part_zeros') + ' : %{z:.2f}<br>%{customdata}<extra></extra>',
       colorbar: { thickness: 10, title: { text: t('part_zeros'), side: 'right' } }
     }], layout({ xaxis: axe({ side: 'top', tickangle: etroit() ? -45 : 0 }), yaxis: axe({ autorange: 'reversed' }), margin: { l: 10, r: 10, t: etroit() ? 70 : 50, b: 10 } }));
   }
 
-  /* ---------- 5. Un même choc (COVID) ---------- */
+  /* ---------- 5. Un même choc (COVID, Lehman) ---------- */
   function rendreChoc() {
+    // Crises présentes dans les données (COVID en premier) ; menu caché s'il n'y en a qu'une.
+    const ORDRE_CHOCS = ['covid', 'lehman'];
+    const dispo = [...new Set(liste('reponses').map(r => r.choc).filter(Boolean))]
+      .sort((x, y) => ((ORDRE_CHOCS.indexOf(x) + 1 || 99) - (ORDRE_CHOCS.indexOf(y) + 1 || 99)));
+    if (dispo.length && !dispo.includes(state.choc)) state.choc = dispo[0];
+    $('choc-controls').hidden = dispo.length < 2;
+    $('sel-choc').innerHTML = dispo.map(c => '<option value="' + esc(c) + '">' + esc(I18N[state.lang]['crise_' + c] ? t('crise_' + c) : c) + '</option>').join('');
+    $('sel-choc').value = state.choc;
+    const CHOC = state.choc;
+    $('choc-hint').textContent = t('choc_hint', { crise: I18N[state.lang]['debut_' + CHOC] ? t('debut_' + CHOC) : CHOC,
+      date: I18N[state.lang]['date_' + CHOC] ? t('date_' + CHOC) : '—' });
     const R = liste('reponses').filter(r => r.choc === CHOC && num(r.k));
     const C = liste('chocs').filter(c => c.choc === CHOC && c.source);
     const ids = liste('parlements').map(p => p.id);
+    // Courbe vive : le parlement à l'effet significatif s'il y en a un, sinon l'Assemblée.
+    const sigs = C.filter(c => num(c.q) && c.q <= SEUIL_Q).map(c => c.source);
+    const VIVE = sigs[0] || 'assemblee';
     // Source vive dessinée en dernier (au-dessus des courbes grises).
     const srcs = [...new Set(R.map(r => r.source))].sort((x, y) => ((x === VIVE) - (y === VIVE)) || (ids.indexOf(x) - ids.indexOf(y)));
     if (!R.length) message('chart-choc', t('soon'));
@@ -787,6 +814,8 @@ table.t, .hint, #meta-line { font-family:var(--font-mono); }
         + '</td><td class="num">' + (sig(c) ? fmt(c.cliquet, 3) : '—') + '</td><td class="num">' + fmt(c.q, 3) + '</td><td>'
         + (num(c.q) ? (sig(c) ? '<span class="sig">' + esc(t('significatif')) + '</span>' : esc(t('non_sig'))) : '—') + '</td></tr>').join('')
       + '</tbody></table>'
+      + (() => { const abs = ids.filter(id => !C.some(c => c.source === id));
+          return abs.length ? '<p class="hint">' + esc(t('absent_choc', { p: abs.map(nom).join(', ') })) + '</p>' : ''; })()
       + (ordre.some(c => sig(c) && c.persistant !== true && num(c.t_demi) && c.t_demi > FENETRE) ? '<p class="hint">* ' + esc(t('hors_fenetre_note')) + '</p>' : '');
     // Phrase calculée à partir des données (aucun chiffre écrit en dur).
     const T = C.filter(c => num(c.q));
@@ -826,6 +855,7 @@ table.t, .hint, #meta-line { font-family:var(--font-mono); }
     $('sel-b').addEventListener('change', e => { state.b = e.target.value; rendreFace(); });
     $('sel-cible').addEventListener('change', e => { state.cible = e.target.value; rendreFace(); rendreInvariance(); });
     $('sel-variante').addEventListener('change', e => { state.variante = e.target.value; rendreInvariance(); });
+    $('sel-choc').addEventListener('change', e => { state.choc = e.target.value; rendreChoc(); });
     $('lang-btn').addEventListener('click', () => { state.lang = state.lang === 'fr' ? 'en' : 'fr'; ecrire('fievre_lang', state.lang); toutRendre(); });
     let rt; window.addEventListener('resize', () => { clearTimeout(rt); rt = setTimeout(() => { if (DATA) { rendreAudit(); rendreInvariance(); rendreCarte(); } }, 200); });
     const liens = [...document.querySelectorAll('.nav a')];
